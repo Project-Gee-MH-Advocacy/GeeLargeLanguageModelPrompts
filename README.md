@@ -1,14 +1,18 @@
 # GeeLargeLanguageModelPrompts
 
-**Local verification** · GitHub Actions is disabled across all 12 Project Gee repositories.
-Run `bash scripts/verify.sh`, `bash scripts/test-manifests.sh` and `bash scripts/test-recovery.sh`.
-Include your revision, commands and results in the review. Keep Actions disabled until the owner explicitly resumes it.
+[ProjectGee.com](https://projectgee.com/) · [How Gee works](https://projectgee.com/rights/how-it-works) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#readme) · [Bedrock and Oracle](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/README.md#amazon-bedrock-and-oracle)
 
-Project Gee keeps the instructions that draft and check Ask Gee answers here, alongside separate tools
-for developers. A change to this repository does not change the live service.
+Review the instructions that draft and audit Ask Gee replies. Generation and verification use paired
+prompt editions. The engineering prompts are separate tools for developers. Editing this catalogue
+alone cannot change the deployed service.
 
 [Ask Gee](#1-ask-gee) · [Development examples](#2-development-examples) ·
 [Engineering prompts](#3-engineering-prompts) · [Verification](#4-verify-a-change)
+
+> **Local verification** · Run `bash scripts/verify.sh`, `bash scripts/test-manifests.sh` and `bash scripts/test-recovery.sh`.
+>
+> GitHub Actions is paused. Record the revision, commands and results in your review.
+> Keep Actions disabled until the owner explicitly resumes it.
 
 ## 1. Ask Gee
 
@@ -24,7 +28,7 @@ Use a matching pair of generation and audit instructions. Mixing editions change
 flowchart TD
     accTitle: How Ask Gee uses the two instructions
     accDescr: The service drafts from approved excerpts, checks the result against originals and withholds failed drafts.
-    A["Confirmed public choices"] --> B["Build the general question"]
+    A["Approved topic codes"] --> B["Build the general question"]
     B --> C["Draft from reviewed excerpts"]
     C --> D{"Valid fields and sources?"}
     D -->|Yes| E["Check against original passages"]
@@ -36,8 +40,10 @@ flowchart TD
 
 The caller selects public topics and supplies evidence. It also validates the model output.
 The library contains no source corpus or conversation history.
-See the [input and output guide](evaluations/ask-gee.md) for the 13 focused topics, form-specific check
-and compatibility tests.
+The [input and output guide](evaluations/ask-gee.md) covers 13 focused topics in the public v2 set,
+the form rule and compatibility tests. The [website snapshot](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/architecture/sources-and-search.md#1-know-what-each-count-measures)
+contains 83 guided goals. These counts describe different collections. On the website, Nova 2 Lite
+drafts through Amazon Bedrock and Oracle asks the same model to check the draft against its sources.
 
 ## 2. Development examples
 

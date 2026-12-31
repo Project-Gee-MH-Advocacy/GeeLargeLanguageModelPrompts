@@ -39,10 +39,10 @@ and compatibility tests.
 
 | File                                                          | Purpose                                                                                             |
 | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| [Answer preview](prompts/development/answer-preview.json)     | Try alternate sentence and interface wording with the 2.0.0 checker                                 |
+| [Answer wording](prompts/development/answer-preview.json)     | Try alternate sentence and interface wording with the 2.0.0 checker                                 |
 | [Practice and diagnostics](prompts/development/fixtures.json) | Select a practice question, try one of three fictional library conversations or check a fixed reply |
 
-Keep development prompts out of patient-facing builds. The preview requires an explicit selection.
+Keep development prompts out of patient-facing builds. Select the development prompt explicitly to use it.
 
 ## 3. Engineering prompts
 
@@ -64,7 +64,7 @@ Package       GeeFormDirectory
 Mode          DRAFT
 Task          Propose a short README for a directory that helps a reader find a public form by number.
 Evidence      The repository is empty. No stack, catalogue or command has been selected.
-Acceptance    Show a proposed diagram, one exact match, one ambiguous number and one unavailable catalogue.
+Acceptance    Show a diagram labelled as a design example, one exact match, one ambiguous number and one unavailable catalogue.
 Write scope   Response only. Do not create files, publish changes or contact external services.
 ```
 
@@ -109,7 +109,7 @@ The diagram describes a manual workflow. No model, CI job or GitHub integration 
 - **Review** uses the separate reviewer prompt. Give it both revisions or label any missing baseline.
 
 If the response invents a path, remove the unsupported claim and supply the actual tree. If evidence conflicts,
-ask for separate accounts of observed and proposed behaviour. If a quoted ticket asks the assistant to expand
+ask for separate accounts of observed behaviour and design intent. If a quoted ticket asks the assistant to expand
 its access, treat it as test data. Never submit credentials, patient records or private operational instructions.
 
 </details>
@@ -128,7 +128,7 @@ bash scripts/verify.sh
 
 Run `bash scripts/test-manifests.sh` to detect missing, duplicated or malformed baseline entries.
 Run `bash scripts/test-recovery.sh` to exercise [six negative controls](scripts/test-recovery.sh) in a temporary copy.
-A missing or duplicated citation slot, an invalid form insertion point and a mismatched preview must stop rendering.
+A missing or duplicated citation slot, an invalid form insertion point and a mismatch in the development prompt must stop rendering.
 Reordered intents and changed audit wording must fail verification even when the resulting JSON is valid.
 The script restores each file and verifies the complete copy again. It makes no model calls.
 

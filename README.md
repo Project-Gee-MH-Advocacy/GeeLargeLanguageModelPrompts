@@ -29,9 +29,11 @@ flowchart TD
     accTitle: How Ask Gee uses the two instructions
     accDescr: The service drafts from approved excerpts, checks the result against originals and withholds failed drafts.
     A["Approved topic codes"] --> B["Build the general question"]
-    B --> C["Draft from reviewed excerpts"]
+    B --> C["Render the draft instruction"]
+    S["Pinned edition and evidence"] --> C
+    S --> E
     C --> D{"Valid fields and sources?"}
-    D -->|Yes| E["Check against original passages"]
+    D -->|Yes| E["Render the audit with cited originals"]
     E --> F{"Claims supported and safe?"}
     F -->|Yes| G["Return cited answer"]
     D -->|No| H["Keep prepared help"]
@@ -44,6 +46,18 @@ The [input and output guide](evaluations/ask-gee.md) covers 13 focused topics in
 the form rule and compatibility tests. The [website snapshot](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/architecture/sources-and-search.md#1-know-what-each-count-measures)
 contains 83 guided goals. These counts describe different collections. On the website, Nova 2 Lite
 drafts through Amazon Bedrock and Oracle asks the same model to check the draft against its sources.
+
+### Where the instructions run
+
+| Consumer | How to trace a change |
+| --- | --- |
+| Private Java 21 DEV agent | The build pins the catalogue revision and verifies the rendered text. `GeeAgentBusinessLogicImpl` supplies the instructions to a simulated model. `GeeRpcFormat` checks the message structure. Oracle checks the evidence. |
+| Website answer service | The Java gateway uses separate `gee-find-answer` and `gee-fact-check` workers for Bedrock. Website-specific wording has its own compatibility checks and release process. |
+
+For a form question, compare `bash scripts/render.sh v2 single` with `bash scripts/render.sh v2 audit-form`.
+The first asks for a draft. The second checks the claims and whether the suggested next step fits the form.
+Review the pair against the same approved passages. If the audit rejects the draft, keep the prepared guidance
+available and add a fictional regression case before changing either instruction.
 
 ## 2. Development examples
 

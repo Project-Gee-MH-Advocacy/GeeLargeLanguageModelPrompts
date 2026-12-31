@@ -1,17 +1,60 @@
 # GeeLargeLanguageModelPrompts
 
-**Reusable engineering prompts for Project Gee**
+Project Gee keeps the instructions that draft and check Ask Gee answers here, alongside separate tools
+for developers. A change to this repository does not change the live service.
 
-Use these prompts to draft a package README, implement a scoped change or review a proposed change independently.
-Each prompt is plain Markdown. It needs a work order and evidence from the package you are working on.
-The collection contains contributor tools only. It has no connection to the live patient experience.
+[Ask Gee](#1-ask-gee) · [Development examples](#2-development-examples) ·
+[Engineering prompts](#3-engineering-prompts) · [Verification](#4-verify-a-change)
 
-## 1. Choose a prompt
+## 1. Ask Gee
+
+Start with [the question format](prompts/ask-gee/question.json) and [the claim checker edition](prompts/ask-gee/v2.json).
+Use a matching pair of generation and audit instructions. Mixing editions changes what the checker expects.
+
+| Edition                          | Answer                                              | Evidence check                                                       |
+| -------------------------------- | --------------------------------------------------- | -------------------------------------------------------------------- |
+| [2.0.0](prompts/ask-gee/v2.json) | Single source, several sources or a focused passage | One row per claim, with a separate verdict on the suggested question |
+| [1.0.0](prompts/ask-gee/v1.json) | Answer, suggested question and citations            | Three yes or no checks on the entire reply                           |
+
+```mermaid
+flowchart TD
+    accTitle: How Ask Gee uses the two instructions
+    accDescr: The service drafts from approved excerpts, checks the result against originals and withholds failed drafts.
+    A["Confirmed public choices"] --> B["Build the general question"]
+    B --> C["Draft from reviewed excerpts"]
+    C --> D{"Valid fields and sources?"}
+    D -->|Yes| E["Check against original passages"]
+    E --> F{"Claims supported and safe?"}
+    F -->|Yes| G["Return cited answer"]
+    D -->|No| H["Keep prepared help"]
+    F -->|No| H
+```
+
+The caller selects public topics and supplies evidence. It also validates the model output.
+The library contains no source corpus or conversation history.
+See the [input and output guide](evaluations/ask-gee.md) for the 13 focused topics, form-specific check
+and compatibility tests.
+
+## 2. Development examples
+
+| File                                                          | Purpose                                                                                             |
+| ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| [Answer preview](prompts/development/answer-preview.json)     | Try alternate sentence and interface wording with the 2.0.0 checker                                 |
+| [Practice and diagnostics](prompts/development/fixtures.json) | Select a practice question, try one of three fictional library conversations or check a fixed reply |
+
+Keep development prompts out of patient-facing builds. The preview requires an explicit selection.
+
+## 3. Engineering prompts
+
+Use these Markdown prompts with a work order and evidence from the package you are working on.
+They never run as part of an Ask Gee request.
 
 | Prompt                                          | Version | Use when you need…                                       | Default output          |
 | ----------------------------------------------- | ------- | -------------------------------------------------------- | ----------------------- |
 | [Package engineer](prompts/package-engineer.md) | 1.0.0   | A detailed README, design proposal or scoped code change | Draft and check results |
 | [Package reviewer](prompts/package-reviewer.md) | 1.0.0   | An independent check of a candidate against requirements | Findings and open risks |
+
+For an existing package, pair the engineer prompt with the [frontend search work order](work-orders/frontend-source-search.txt).
 
 **Fastest start.** Open the package engineer prompt, copy the entire file into a fresh assistant session and append
 the following work order. The example is self-contained and requires no account access, tools or real patient data.
@@ -29,7 +72,8 @@ Expect a proposal that identifies missing decisions. Reject claims that a servic
 Discard the session to reset the example. For real work, supply authorized, sanitized source files and the relevant
 [Project Gee standards](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation).
 
-## 2. How a change is reviewed
+<details>
+<summary>How an independent review works</summary>
 
 ```mermaid
 sequenceDiagram
@@ -54,7 +98,10 @@ The engineer chooses the source and owns the decision. Start the review with the
 A fresh context reduces reliance on the author's account. Review output never grants approval to publish.
 The diagram describes a manual workflow. No model, CI job or GitHub integration runs when you view these files.
 
-## 3. Use the modes safely
+</details>
+
+<details>
+<summary>Which editing mode to use</summary>
 
 - **DRAFT** produces a proposal in the response. Use it for an empty package or a plan.
 - **DOCUMENT** edits only the documentation authorized in the work order.
@@ -65,15 +112,30 @@ If the response invents a path, remove the unsupported claim and supply the actu
 ask for separate accounts of observed and proposed behaviour. If a quoted ticket asks the assistant to expand
 its access, treat it as test data. Never submit credentials, patient records or private operational instructions.
 
-## 4. Evaluate and maintain
+</details>
 
-Use the [evaluation cases](evaluations/package-prompts.md) before changing instructions.
+## 4. Verify a change
+
+Run these commands from the repository root with Bash, jq 1.6 or later and either `sha256sum` or `shasum`.
+They work offline without credentials. The first prints the exact instruction for a single source.
+The second checks the catalogue and all 11 rendered instructions against the migration baseline.
+
+```bash
+bash scripts/render.sh v2 single
+printf '\n'
+bash scripts/verify.sh
+```
+
+A mismatch exits with an error. Compare the changed file with the approved source before revising a baseline.
+A text match verifies the migration. Behaviour still needs [model evaluation](evaluations/ask-gee.md#4-evaluate-the-answer).
+
+Use the [engineering evaluation cases](evaluations/package-prompts.md) for contributor prompts.
 For each change, record the prior and candidate prompt versions, model if known, case, observed output and reason
 for the verdict. Repeat failures with the same synthetic evidence. Keep unresolved limitations visible.
 
 For an editorial fix, increment the patch version. For a compatible new capability, increment the minor version.
 For changes to authority, defaults or the output contract, increment the major version and describe migration.
-Update the prompt header, table above and evaluation cases in the same review. For reproducibility, save the
+Update the prompt version, catalogue and evaluation cases together. For reproducibility, save the
 Git commit alongside the version. To recover from a regression, use the last verified revision and rerun the case.
 
 Report issues against this repository with a minimal synthetic reproduction. Keep changes aligned with the

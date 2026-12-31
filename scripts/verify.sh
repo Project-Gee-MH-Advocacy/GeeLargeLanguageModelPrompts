@@ -2,6 +2,7 @@
 # Check the catalogue and each exact rendered instruction, without a model call.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+bash scripts/check-manifests.sh
 if command -v sha256sum >/dev/null; then
   digest=(sha256sum)
 else

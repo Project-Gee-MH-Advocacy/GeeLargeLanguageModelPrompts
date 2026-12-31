@@ -126,6 +126,12 @@ printf '\n'
 bash scripts/verify.sh
 ```
 
+Run `bash scripts/test-manifests.sh` to detect missing, duplicated or malformed baseline entries.
+Run `bash scripts/test-recovery.sh` to exercise [six negative controls](scripts/test-recovery.sh) in a temporary copy.
+A missing or duplicated citation slot, an invalid form insertion point and a mismatched preview must stop rendering.
+Reordered intents and changed audit wording must fail verification even when the resulting JSON is valid.
+The script restores each file and verifies the complete copy again. It makes no model calls.
+
 A mismatch exits with an error. Compare the changed file with the approved source before revising a baseline.
 A text match verifies the migration. Behaviour still needs [model evaluation](evaluations/ask-gee.md#4-evaluate-the-answer).
 

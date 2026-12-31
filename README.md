@@ -1,5 +1,9 @@
 # GeeLargeLanguageModelPrompts
 
+**Local verification** · GitHub Actions is disabled across all 12 Project Gee repositories.
+Run `bash scripts/verify.sh`, `bash scripts/test-manifests.sh` and `bash scripts/test-recovery.sh`.
+Include your revision, commands and results in the review. Keep Actions disabled until the owner explicitly resumes it.
+
 Project Gee keeps the instructions that draft and check Ask Gee answers here, alongside separate tools
 for developers. A change to this repository does not change the live service.
 

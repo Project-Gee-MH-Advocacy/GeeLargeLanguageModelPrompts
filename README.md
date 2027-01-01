@@ -1,6 +1,6 @@
 # GeeLargeLanguageModelPrompts
 
-[ProjectGee.com](https://projectgee.com/) · [How Gee works](https://projectgee.com/rights/how-it-works) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#readme) · [Bedrock and Oracle](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/README.md#amazon-bedrock-and-oracle)
+[ProjectGee.com](https://projectgee.com/) · [How Gee works](https://projectgee.com/rights/how-it-works) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#readme) · [Bedrock and the Fact Checker](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/README.md#amazon-bedrock-and-fact-checker)
 
 This **private** repository owns the browser’s [Routing Logic](ROUTING.md) and the paired instructions
 that draft and check Ask Gee replies. The browser chooses a topic locally. It loads only the reviewed
@@ -46,13 +46,13 @@ The library contains no source corpus or conversation history.
 The [input and output guide](evaluations/ask-gee.md) covers 13 focused topics in the v2 set,
 the form rule and compatibility tests. The [website snapshot](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/architecture/sources-and-search.md#1-know-what-each-count-measures)
 contains 83 guided goals. These counts describe different collections. On the website, Nova 2 Lite
-drafts through Amazon Bedrock and Oracle asks the same model to check the draft against its sources.
+drafts through Amazon Bedrock and the Fact Checker asks the same model to check the draft against its sources.
 
 ### Where the instructions run
 
 | Consumer | How to trace a change |
 | --- | --- |
-| Private Java 21 DEV agent | The build pins the catalogue revision and verifies the rendered text. `GeeAgentBusinessLogicImpl` supplies the instructions to a simulated model. `GeeRpcFormat` checks the message structure. Oracle checks the evidence. |
+| Private Java 21 DEV agent | The build pins the catalogue revision and verifies the rendered text. `GeeAgentBusinessLogicImpl` supplies the instructions to a simulated model. `GeeRpcFormat` checks the message structure. The Fact Checker verifies the evidence. |
 | Website answer service | The Java gateway uses separate `gee-find-answer` and `gee-fact-check` workers for Bedrock. Website-specific wording has its own compatibility checks and release process. |
 
 For a form question, compare `bash scripts/render.sh v2 single` with `bash scripts/render.sh v2 audit-form`.

@@ -8,27 +8,37 @@ if command -v sha256sum >/dev/null; then
 else
   digest=(shasum -a 256)
 fi
-jq -e '
+# Compare all five assembled documents with their pre-migration byte digests.
+while read -r expected file; do
+  edition=${file#prompts/}
+  actual=$(bash scripts/catalogue.sh "${edition%.json}" | "${digest[@]}")
+  if [[ ${actual%% *} != "$expected" ]]; then
+    printf 'Resolved catalogue mismatch for %s\n' "$file" >&2
+    exit 1
+  fi
+done < evaluations/resolved.sha256
+bash scripts/catalogue.sh ask-gee/question | jq -e '
   .version == "1.0.0" and
-  .template == "{intent} {topics} in B.C.?" and .separator == ", " and
+  (.template | contains("{intent}") and contains("{topics}")) and .separator == ", " and
   (.intents | length == 9 and (unique | length) == 9) and
   (.styles | keys == ["next","plain","words","written"]) and
   ([.intents[],.styles[]] | all(type == "string" and length > 0))
-' prompts/ask-gee/question.json >/dev/null
-jq -e '.version == "1.0.0" and (.generate.system | contains("{citation}") | not)' prompts/ask-gee/v1.json >/dev/null
-jq -e '
+' >/dev/null
+bash scripts/catalogue.sh ask-gee/v1 |
+  jq -e '.version == "1.0.0" and (.generate.system | contains("{citation}") | not)' >/dev/null
+bash scripts/catalogue.sh ask-gee/v2 | jq -e '
   .version == "2.0.0" and (.focus | length == 13) and
   (.focus | all(.[];
     (.source | type == "string" and length > 0) and
     (.passage | type == "number" and . > 0 and floor == .) and
     (.hint | type == "string" and length > 0) and (.ask | endswith("?"))))
-' prompts/ask-gee/v2.json >/dev/null
-jq -e '
+' >/dev/null
+bash scripts/catalogue.sh development/fixtures | jq -e '
   .version == "1.0.0" and .probe.expected == "4" and
   (.selection.examples | length == 6 and all(.[];
     (.options | length >= 2 and (unique | length) == length))) and
   (.library.examples | length == 3 and all(.[]; .requiredWord as $word | .user | contains($word)))
-' prompts/development/fixtures.json >/dev/null
+' >/dev/null
 count=0
 while read -r expected edition mode; do
   actual=$(bash scripts/render.sh "$edition" "$mode" | "${digest[@]}")

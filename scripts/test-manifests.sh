@@ -6,7 +6,7 @@ sandbox=$(mktemp -d)
 trap 'rm -rf "$sandbox"' EXIT
 mkdir "$sandbox/scripts"
 cp scripts/check-manifests.sh "$sandbox/scripts"
-cp -R evaluations "$sandbox/"
+cp -R evaluations prompts work-orders "$sandbox/"
 cd "$sandbox"
 bash scripts/check-manifests.sh
 reject() {
@@ -27,4 +27,4 @@ for file in evaluations/*.sha256; do
   sed -i.bak '1s/^/x/' "$file"
   reject "malformed digest in $file"
 done
-echo 'Both manifests passed their eight negative controls.'
+echo 'All three manifests passed their twelve negative controls.'

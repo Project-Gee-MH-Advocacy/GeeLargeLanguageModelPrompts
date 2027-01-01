@@ -16,8 +16,13 @@ alone cannot change the deployed service.
 
 ## 1. Ask Gee
 
-Start with [the question format](prompts/ask-gee/question.json) and [the claim checker edition](prompts/ask-gee/v2.json).
+Start with [the question template](prompts/ask-gee/question/template.md), then read the
+[draft instruction](prompts/ask-gee/v2/answer.md) and [claim checker](prompts/ask-gee/v2/audit.md).
 Use a matching pair of generation and audit instructions. Mixing editions changes what the checker expects.
+
+Edit prompt wording in Markdown. Each JSON manifest records the edition, structural settings and references
+to files in its matching directory. Run `bash scripts/catalogue.sh ask-gee/question` to inspect the complete
+question format after import. Consumers should use this command to read text from a manifest.
 
 | Edition                          | Answer                                              | Evidence check                                                       |
 | -------------------------------- | --------------------------------------------------- | -------------------------------------------------------------------- |
@@ -63,8 +68,8 @@ available and add a fictional regression case before changing either instruction
 
 | File                                                          | Purpose                                                                                             |
 | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| [Answer wording](prompts/development/answer-preview.json)     | Try alternate sentence and interface wording with the 2.0.0 checker                                 |
-| [Practice and diagnostics](prompts/development/fixtures.json) | Select a practice question, try one of three fictional library conversations or check a fixed reply |
+| [Answer wording](prompts/development/answer-preview/answer.md) | Try alternate sentence and interface wording with the 2.0.0 checker |
+| [Practice and diagnostics](prompts/development/fixtures/) | Select a practice question, try one of three fictional library conversations or check a fixed reply |
 
 Keep development prompts out of patient-facing builds. Select the development prompt explicitly to use it.
 
@@ -78,7 +83,7 @@ They never run as part of an Ask Gee request.
 | [Package engineer](prompts/package-engineer.md) | 1.0.0   | A detailed README, design proposal or scoped code change | Draft and check results |
 | [Package reviewer](prompts/package-reviewer.md) | 1.0.0   | An independent check of a candidate against requirements | Findings and open risks |
 
-For an existing package, pair the engineer prompt with the [frontend search work order](work-orders/frontend-source-search.txt).
+For an existing package, pair the engineer prompt with the [frontend search work order](work-orders/frontend-source-search.md).
 
 **Fastest start.** Open the package engineer prompt, copy the entire file into a fresh assistant session and append
 the following work order. The example is self-contained and requires no account access, tools or real patient data.
@@ -151,7 +156,9 @@ bash scripts/verify.sh
 ```
 
 Run `bash scripts/test-manifests.sh` to detect missing, duplicated or malformed baseline entries.
-Run `bash scripts/test-recovery.sh` to exercise [six negative controls](scripts/test-recovery.sh) in a temporary copy.
+Run `bash scripts/test-recovery.sh` to exercise [fourteen negative controls](scripts/test-recovery.sh) in a temporary copy.
+The importer rejects inline wording, missing or blank text, symlinks, invalid paragraph numbers and references
+outside the selected edition.
 A missing or duplicated citation slot, an invalid form insertion point and a mismatch in the development prompt must stop rendering.
 Reordered intents and changed audit wording must fail verification even when the resulting JSON is valid.
 The script restores each file and verifies the complete copy again. It makes no model calls.

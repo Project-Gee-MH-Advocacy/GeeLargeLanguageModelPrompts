@@ -2,7 +2,7 @@
 
 [ProjectGee.com](https://projectgee.com/) · [How Gee works](https://projectgee.com/rights/how-it-works) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#readme) · [Bedrock and the Fact Checker](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/README.md#amazon-bedrock-and-fact-checker)
 
-**Private repository** · [Browser routing](ROUTING.md) · [Prompt catalogue](#1-ask-gee)
+**Public repository** · [Browser routing](ROUTING.md) · [Prompt catalogue](#1-ask-gee)
 
 The source finder imports only [routing.mjs](src/routing.mjs) from this repository. It chooses a topic
 in the browser. The Java DEV agent separately pins the instructions that draft and check Ask Gee replies.

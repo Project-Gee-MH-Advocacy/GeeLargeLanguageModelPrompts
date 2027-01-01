@@ -2,7 +2,7 @@
 
 [ProjectGee.com](https://projectgee.com/) · [How Gee works](https://projectgee.com/rights/how-it-works) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#readme) · [Bedrock and the Fact Checker](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/README.md#amazon-bedrock-and-fact-checker)
 
-**Private repository** · [Browser routing](ROUTING.md) · [Prompt catalogue](#1-ask-gee)
+**Public repository** · [Browser routing](ROUTING.md) · [Prompt catalogue](#1-ask-gee)
 
 The source finder imports only [routing.mjs](src/routing.mjs) from this repository. It chooses a topic
 in the browser. The Java DEV agent separately pins the instructions that draft and check Ask Gee replies.
@@ -51,7 +51,7 @@ flowchart TD
 The caller selects public topics and supplies evidence. It also validates the model output.
 The library contains no source corpus or conversation history.
 The [input and output guide](evaluations/ask-gee.md) covers 13 focused topics in the v2 set,
-the form rule and compatibility tests. The [website snapshot](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/architecture/sources-and-search.md#1-know-what-each-count-measures)
+the form rule and compatibility tests. The [website snapshot](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/architecture/sources-and-search.md#1-know-what-each-count-measures)
 contains 83 guided goals. These counts describe different collections. On the website, Nova 2 Lite
 drafts through Amazon Bedrock and the Fact Checker asks the same model to check the draft against its sources.
 
@@ -184,5 +184,5 @@ Update the prompt version, catalogue and evaluation cases together. For reproduc
 Git commit alongside the version. To recover from a regression, use the last verified revision and rerun the case.
 
 Report issues against this repository with a minimal synthetic reproduction. Keep changes aligned with the
-[README standard](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/standards/documentation.md)
-and [review criteria](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/standards/review-and-release.md).
+[README standard](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/standards/documentation.md)
+and [review criteria](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/standards/review-and-release.md).

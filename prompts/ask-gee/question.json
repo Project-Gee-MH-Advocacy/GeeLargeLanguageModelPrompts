@@ -1,22 +1,22 @@
 {
   "version": "1.0.0",
-  "template": "{intent} {topics} in B.C.?",
+  "template": "question/template.md",
   "separator": ", ",
   "intents": [
-    "What are the rules about",
-    "How can someone get help with",
-    "What are the time limits for",
-    "Who can decide about",
-    "What can someone do if they disagree about",
-    "What privacy protections apply to",
-    "What does the law say about",
-    "How can someone ask for",
-    "What can someone do about"
+    "question/intents.md#1",
+    "question/intents.md#2",
+    "question/intents.md#3",
+    "question/intents.md#4",
+    "question/intents.md#5",
+    "question/intents.md#6",
+    "question/intents.md#7",
+    "question/intents.md#8",
+    "question/intents.md#9"
   ],
   "styles": {
-    "next": "Explain the answer and a practical next step.",
-    "plain": "Explain it in very simple words.",
-    "words": "Answer first, then give me words to say.",
-    "written": "Answer first, then help me write a request."
+    "next": "question/style-next.md",
+    "plain": "question/style-plain.md",
+    "words": "question/style-words.md",
+    "written": "question/style-written.md"
   }
 }

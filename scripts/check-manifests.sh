@@ -20,7 +20,8 @@ check_set() {
 check_set evaluations/instructions.sha256 3 \
   'v1 answer' 'v1 audit' 'v2 single' 'v2 multiple' 'v2 audit' 'v2 audit-form' \
   'preview single' 'preview multiple' 'dev selection' 'dev library' 'dev probe'
-check_set evaluations/catalogue.sha256 2 \
+check_set evaluations/resolved.sha256 2 \
   prompts/ask-gee/question.json prompts/ask-gee/v1.json prompts/ask-gee/v2.json \
-  prompts/development/answer-preview.json prompts/development/fixtures.json \
-  work-orders/frontend-source-search.txt
+  prompts/development/answer-preview.json prompts/development/fixtures.json
+check_set evaluations/catalogue.sha256 2 \
+  prompts/*/*.json prompts/*/*/*.md prompts/*.md work-orders/*.md

@@ -5,7 +5,8 @@ The edition numbers identify the files in this library. They do not identify the
 
 ## 1. Build the question
 
-Read [question.json](../prompts/ask-gee/question.json). Choose the intent by its zero-based position.
+Run `bash scripts/catalogue.sh ask-gee/question` to resolve [question.json](../prompts/ask-gee/question.json).
+Choose the intent by its zero-based position.
 Keep all nine entries in order. Join the approved public topic labels using the exact separator,
 substitute the intent and topics once, then look up the requested style by key.
 
@@ -14,11 +15,11 @@ For example, intent 7 with the fictional topic `a library map` produces
 “Explain it in very simple words.” This example illustrates formatting only.
 
 The caller supplies approved topics and evidence. Keep raw user text, transcripts and unreviewed links
-out of these fields. Routing Logic and source retrieval stay with their respective packages.
+out of these fields. Topics and source retrieval stay with their respective packages.
 
 ## 2. Pair the answer and checker
 
-The [2.0.0 bundle](../prompts/ask-gee/v2.json) contains the generation template, two citation clauses,
+The [2.0.0 manifest](../prompts/ask-gee/v2.json) links to the generation template, two citation clauses,
 the audit instruction, a form-specific insertion and 13 focus entries. Use exactly one citation clause.
 
 | Selection      | Instruction                   | Model returns             | If unsupported      |
@@ -48,6 +49,15 @@ Use `v1 audit` with `question`, `answer`, `ask` and cited sources. Require the t
 
 ## 3. Reproduce the migration
 
+Use `bash scripts/catalogue.sh` with `ask-gee/question`, `ask-gee/v1`, `ask-gee/v2`,
+`development/answer-preview` or `development/fixtures` to read a complete JSON document.
+Every text reference is relative to the manifest directory. The importer reads only the selected edition's
+Markdown files as UTF-8, removes one final line feed and preserves internal line breaks.
+For example, `v2/focus-hearing.md#1` selects the first paragraph of the
+[hearing prompt](../prompts/ask-gee/v2/focus-hearing.md) and `#2` selects the suggested question.
+Separate paragraphs with a blank line. The fictional library examples join the scenario and question
+with a single space before sending.
+
 Run `bash scripts/render.sh` with one pair of arguments below. It emits the original UTF-8 instruction
 without an extra newline. To add a newline for a terminal, follow the command with `printf '\n'`.
 
@@ -59,11 +69,11 @@ without an extra newline. To add a newline for a terminal, follow the command wi
 | `dev`     | `selection`, `library`, `probe`             | Practice selector, library role-play and fixed diagnostic |
 
 The selector receives a practice question, reviewed public sources and the ordered options.
-Expect a single zero-based `choice` within the list. The library examples join the scenario and question
-with one space. The diagnostic sends only a user message and expects the digit `4`.
+Expect a single zero-based `choice` within the list. The diagnostic sends only a user message and expects the digit `4`.
 
 The [instruction digests](instructions.sha256) cover the exact rendered text. The
-[catalogue digests](catalogue.sha256) also cover the JSON, fixed examples and work order.
+[catalogue digests](catalogue.sha256) cover the Markdown, JSON references and work order.
+The [resolved digests](resolved.sha256) pin the five original JSON outputs, including every example and fragment.
 Run `bash scripts/verify.sh` before adoption. For a deliberate change, compare the old and new rendering,
 review the model results and record the new digests only after review. Keep each bundle and its checker
 pinned to the same reviewed Git revision. Restore the previous pair together if a regression appears.

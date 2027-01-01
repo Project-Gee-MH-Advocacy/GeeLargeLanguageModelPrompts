@@ -1,6 +1,6 @@
 # Routing Logic
 
-[GeeLargeLanguageModelPrompts](README.md) · [ProjectGee.com](https://projectgee.com/) · [How Gee works](https://projectgee.com/rights/how-it-works) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#readme) · [Routing Logic](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/examples/GeeLargeLanguageModelPrompts.md)
+[GeeLargeLanguageModelPrompts](README.md) · [ProjectGee.com](https://projectgee.com/) · [How Gee works](https://projectgee.com/rights/how-it-works) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#readme) · [Routing Logic](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/examples/GeeLargeLanguageModelPrompts.md)
 
 Choose a topic or ask for clarification in the browser. “Can someone stay with me?” selects **company**.
 “Why do I have to stay?” selects **detention**. The JavaScript module makes both decisions locally,
@@ -104,7 +104,7 @@ illustrates a different integration. A route result alone cannot authorise a req
 
 ### 3.1 Resolve conflicting signals
 
-Apply the [shared routing rules](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/examples/GeeLargeLanguageModelPrompts.md#4-resolve-conflicting-signals)
+Apply the [shared routing rules](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/examples/GeeLargeLanguageModelPrompts.md#4-resolve-conflicting-signals)
 before building any optional request.
 
 1. Urgent support wins even alongside personal details or an override. Never quote the input or imply that Gee contacted anyone.
@@ -155,7 +155,7 @@ relevant rule, run [the test wrapper](scripts/test.sh) and exercise the affected
 
 The suite checks ambiguous forms, mixed urgent and private cues, context switches, unknown subjects, stale form
 state, guide matching, simulated sends, stale replies and output isolation. It does not exercise browser rendering or actual consent controls. Verify those separately
-using the [acceptance cases](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/quality/acceptance-cases.md).
+using the [acceptance cases](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/quality/acceptance-cases.md).
 
 Use the previous tested module revision if a rule misroutes a question. Keep prepared links available if the
 module cannot load. Report regressions with the revision, a fictional input, prior topic and expected result.

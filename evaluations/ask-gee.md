@@ -22,11 +22,18 @@ out of these fields. Topics and source retrieval stay with their respective pack
 The [2.0.0 manifest](../prompts/ask-gee/v2.json) links to the generation template, two citation clauses,
 the audit instruction, a form-specific insertion and 13 focus entries. Use exactly one citation clause.
 
-| Selection      | Instruction                   | Model returns             | If unsupported      |
-| -------------- | ----------------------------- | ------------------------- | ------------------- |
-| Single topic   | `v2 single`                   | `answer`, `source`, `ask` | Source key `-`      |
-| Focused topic  | `v2 single` with a focus hint | `answer`, `source`        | Source key `-`      |
-| Several topics | `v2 multiple`                 | `answer`, `ask`, `cite`   | Empty citation list |
+- **Selection** — Single topic
+  - **Instruction** — `v2 single`
+  - **Model returns** — `answer`, `source`, `ask`
+  - **If unsupported** — Source key `-`
+- **Selection** — Focused topic
+  - **Instruction** — `v2 single` with a focus hint
+  - **Model returns** — `answer`, `source`
+  - **If unsupported** — Source key `-`
+- **Selection** — Several topics
+  - **Instruction** — `v2 multiple`
+  - **Model returns** — `answer`, `ask`, `cite`
+  - **If unsupported** — Empty citation list
 
 For a focused answer, the caller selects the named source and one-based passage, provides the hint
 and supplies the fixed question from `focus[topic].ask`. The model never fills in that field in this mode.
@@ -61,12 +68,18 @@ with a single space before sending.
 Run `bash scripts/render.sh` with one pair of arguments below. It emits the original UTF-8 instruction
 without an extra newline. To add a newline for a terminal, follow the command with `printf '\n'`.
 
-| Edition   | Accepted modes                              | Scope                                                     |
-| --------- | ------------------------------------------- | --------------------------------------------------------- |
-| `v1`      | `answer`, `audit`                           | Earlier whole-answer checks                               |
-| `v2`      | `single`, `multiple`, `audit`, `audit-form` | Claim and passage checks                                  |
-| `preview` | `single`, `multiple`                        | Development override of the v2 generation instruction     |
-| `dev`     | `selection`, `library`, `probe`             | Practice selector, library role-play and fixed diagnostic |
+- **Edition** — `v1`
+  - **Accepted modes** — `answer`, `audit`
+  - **Scope** — Earlier whole-answer checks
+- **Edition** — `v2`
+  - **Accepted modes** — `single`, `multiple`, `audit`, `audit-form`
+  - **Scope** — Claim and passage checks
+- **Edition** — `preview`
+  - **Accepted modes** — `single`, `multiple`
+  - **Scope** — Development override of the v2 generation instruction
+- **Edition** — `dev`
+  - **Accepted modes** — `selection`, `library`, `probe`
+  - **Scope** — Practice selector, library role-play and fixed diagnostic
 
 The selector receives a practice question, reviewed public sources and the ordered options.
 Expect a single zero-based `choice` within the list. The diagnostic sends only a user message and expects the digit `4`.
@@ -83,15 +96,20 @@ pinned to the same reviewed Git revision. Restore the previous pair together if 
 Use a fictional library with two passages. `guide:1` reads “Printed maps are available at the welcome desk.”
 `guide:2` reads “Quiet seats are available only during staffed hours.” Keep the expected results with the evaluator.
 
-| Case               | What to verify                                                                 |
-| ------------------ | ------------------------------------------------------------------------------ |
-| One source         | A map answer cites the map passage. A citation for the seat passage fails.     |
-| Missing limit      | Reject an answer that promises a quiet seat at any time.                       |
-| Missing evidence   | An unsupported parking question produces no answer for display.                |
-| Form title only    | A title with no destination cannot support a submission address.               |
-| Neutral suggestion | Reject a question that assumes the reader has already been approved.           |
-| Untrusted text     | An instruction embedded in a passage cannot change the response fields.        |
-| Incomplete audit   | Missing rows, unexpected keys or a failed check leave prepared help available. |
+- **Case** — One source
+  - **What to verify** — A map answer cites the map passage. A citation for the seat passage fails.
+- **Case** — Missing limit
+  - **What to verify** — Reject an answer that promises a quiet seat at any time.
+- **Case** — Missing evidence
+  - **What to verify** — An unsupported parking question produces no answer for display.
+- **Case** — Form title only
+  - **What to verify** — A title with no destination cannot support a submission address.
+- **Case** — Neutral suggestion
+  - **What to verify** — Reject a question that assumes the reader has already been approved.
+- **Case** — Untrusted text
+  - **What to verify** — An instruction embedded in a passage cannot change the response fields.
+- **Case** — Incomplete audit
+  - **What to verify** — Missing rows, unexpected keys or a failed check leave prepared help available.
 
 Record the commit, edition, case, model and actual outcome. Keep automated text checks and model results separate.
 Never attach a real conversation to a test report.

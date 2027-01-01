@@ -27,10 +27,12 @@ Edit prompt wording in Markdown. Each JSON manifest records the edition, structu
 to files in its matching directory. Run `bash scripts/catalogue.sh ask-gee/question` to inspect the complete
 question format after import. Consumers should use this command to read text from a manifest.
 
-| Edition                          | Answer                                              | Evidence check                                                       |
-| -------------------------------- | --------------------------------------------------- | -------------------------------------------------------------------- |
-| [2.0.0](prompts/ask-gee/v2.json) | Single source, several sources or a focused passage | One row per claim, with a separate verdict on the suggested question |
-| [1.0.0](prompts/ask-gee/v1.json) | Answer, suggested question and citations            | Three yes or no checks on the entire reply                           |
+- **Edition** — [2.0.0](prompts/ask-gee/v2.json)
+  - **Answer** — Single source, several sources or a focused passage
+  - **Evidence check** — One row per claim, with a separate verdict on the suggested question
+- **Edition** — [1.0.0](prompts/ask-gee/v1.json)
+  - **Answer** — Answer, suggested question and citations
+  - **Evidence check** — Three yes or no checks on the entire reply
 
 ```mermaid
 flowchart TD
@@ -57,10 +59,10 @@ drafts through Amazon Bedrock and the Fact Checker asks the same model to check 
 
 ### Where the instructions run
 
-| Consumer | How to trace a change |
-| --- | --- |
-| Private Java 21 DEV agent | The build pins the catalogue revision and verifies the rendered text. `GeeAgentBusinessLogicImpl` supplies the instructions to a simulated model. `GeeRpcFormat` checks the message structure. The Fact Checker verifies the evidence. |
-| Website answer service | The Java gateway uses separate `gee-find-answer` and `gee-fact-check` workers for Bedrock. Website-specific wording has its own compatibility checks and release process. |
+- **Consumer** — Private Java 21 DEV agent
+  - **How to trace a change** — The build pins the catalogue revision and verifies the rendered text. `GeeAgentBusinessLogicImpl` supplies the instructions to a simulated model. `GeeRpcFormat` checks the message structure. The Fact Checker verifies the evidence.
+- **Consumer** — Website answer service
+  - **How to trace a change** — The Java gateway uses separate `gee-find-answer` and `gee-fact-check` workers for Bedrock. Website-specific wording has its own compatibility checks and release process.
 
 For a form question, compare `bash scripts/render.sh v2 single` with `bash scripts/render.sh v2 audit-form`.
 The first asks for a draft. The second checks the claims and whether the suggested next step fits the form.
@@ -69,10 +71,10 @@ available and add a fictional regression case before changing either instruction
 
 ## 2. Development examples
 
-| File                                                          | Purpose                                                                                             |
-| ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| [Answer wording](prompts/development/answer-preview/answer.md) | Try alternate sentence and interface wording with the 2.0.0 checker |
-| [Practice and diagnostics](prompts/development/fixtures/) | Select a practice question, try one of three fictional library conversations or check a fixed reply |
+- **File** — [Answer wording](prompts/development/answer-preview/answer.md)
+  - **Purpose** — Try alternate sentence and interface wording with the 2.0.0 checker
+- **File** — [Practice and diagnostics](prompts/development/fixtures/)
+  - **Purpose** — Select a practice question, try one of three fictional library conversations or check a fixed reply
 
 Keep development prompts out of patient-facing builds. Select the development prompt explicitly to use it.
 
@@ -81,10 +83,14 @@ Keep development prompts out of patient-facing builds. Select the development pr
 Use these Markdown prompts with a work order and evidence from the package you are working on.
 They never run as part of an Ask Gee request.
 
-| Prompt                                          | Version | Use when you need…                                       | Default output          |
-| ----------------------------------------------- | ------- | -------------------------------------------------------- | ----------------------- |
-| [Package engineer](prompts/package-engineer.md) | 1.0.1   | A detailed README, design proposal or scoped code change | Draft and check results |
-| [Package reviewer](prompts/package-reviewer.md) | 1.0.1   | An independent check of a candidate against requirements | Findings and open risks |
+- **Prompt** — [Package engineer](prompts/package-engineer.md)
+  - **Version** — 1.0.1
+  - **Use when you need…** — A detailed README, design proposal or scoped code change
+  - **Default output** — Draft and check results
+- **Prompt** — [Package reviewer](prompts/package-reviewer.md)
+  - **Version** — 1.0.1
+  - **Use when you need…** — An independent check of a candidate against requirements
+  - **Default output** — Findings and open risks
 
 For an existing package, pair the engineer prompt with the [frontend search work order](work-orders/frontend-source-search.md).
 

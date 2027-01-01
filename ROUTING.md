@@ -62,12 +62,18 @@ Ask **An interpreter for my hearing or rights advice meeting?** in the
 The router returns one topic, `interpreter`, with two settings. Offer both settings as separate choices.
 Counting the topics alone would hide the decision the reader needs to make.
 
-| Reader action | State the page keeps | What to show |
-| --- | --- | --- |
-| Choose **At my rights advice meeting** | `topic: 'interpreter'`, `forTopic: 'meeting'` | Words for asking for a meeting interpreter |
-| Ask **Simpler** | Same topic and setting | A request for the same setting |
-| Ask **For my hearing** | `topic: 'interpreter'`, `forTopic: 'hearing'` | A request for a hearing interpreter |
-| Choose **Clear all** | No topic or setting | The four links, with the old choices revoked |
+- **Reader action** — Choose **At my rights advice meeting**
+  - **State the page keeps** — `topic: 'interpreter'`, `forTopic: 'meeting'`
+  - **What to show** — Words for asking for a meeting interpreter
+- **Reader action** — Ask **Simpler**
+  - **State the page keeps** — Same topic and setting
+  - **What to show** — A request for the same setting
+- **Reader action** — Ask **For my hearing**
+  - **State the page keeps** — `topic: 'interpreter'`, `forTopic: 'hearing'`
+  - **What to show** — A request for a hearing interpreter
+- **Reader action** — Choose **Clear all**
+  - **State the page keeps** — No topic or setting
+  - **What to show** — The four links, with the old choices revoked
 
 ## 3. Browser contract
 
@@ -75,13 +81,21 @@ Counting the topics alone would hide the decision the reader needs to make.
 object with `kind` and `topics`. Non-string input falls back. Oversized input returns `privacy` unless the
 inspected prefix or active urgent context takes priority.
 
-| Kind       | Topics      | Website action                                                                   |
-| ---------- | ----------- | -------------------------------------------------------------------------------- |
-| `urgent`   | None        | Show immediate support without echoing details or claiming anyone was contacted. |
-| `privacy`  | None        | Invite a general question. Suppress the optional review step.                        |
-| `prepared` | One         | Show the approved local guide, wording and source.                               |
-| `clarify`  | One or more | Label each choice by purpose or setting. Preserve the old topic until the reader chooses.   |
-| `fallback` | None        | Offer general guidance or independent help.                                      |
+- **Kind** — `urgent`
+  - **Topics** — None
+  - **Website action** — Show immediate support without echoing details or claiming anyone was contacted.
+- **Kind** — `privacy`
+  - **Topics** — None
+  - **Website action** — Invite a general question. Suppress the optional review step.
+- **Kind** — `prepared`
+  - **Topics** — One
+  - **Website action** — Show the approved local guide, wording and source.
+- **Kind** — `clarify`
+  - **Topics** — One or more
+  - **Website action** — Label each choice by purpose or setting. Preserve the old topic until the reader chooses.
+- **Kind** — `fallback`
+  - **Topics** — None
+  - **Website action** — Offer general guidance or independent help.
 
 The five allowed IDs are `hearing` for an MHRB hearing or Form 7, `opinion` for a second opinion or Form 11,
 `interpreter` for language support, `company` for someone to stay nearby and `detention` for questions about

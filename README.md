@@ -2,14 +2,15 @@
 
 [ProjectGee.com](https://projectgee.com/) · [How Gee works](https://projectgee.com/rights/how-it-works) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#readme) · [Bedrock and Oracle](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/README.md#amazon-bedrock-and-oracle)
 
-Review the instructions that draft and audit Ask Gee replies. Generation and verification use paired
-prompt editions. The engineering prompts are separate tools for developers. Editing this catalogue
-alone cannot change the deployed service.
+This **private** repository owns the browser’s [Routing Logic](ROUTING.md) and the paired instructions
+that draft and check Ask Gee replies. The browser chooses a topic locally. It loads only the reviewed
+[routing module](src/routing.mjs). Model instructions and engineering prompts stay out of the browser build.
+A change here takes effect when a consumer updates its pinned revision and releases it.
 
-[Ask Gee](#1-ask-gee) · [Development examples](#2-development-examples) ·
+[Routing Logic](ROUTING.md) · [Ask Gee](#1-ask-gee) · [Development examples](#2-development-examples) ·
 [Engineering prompts](#3-engineering-prompts) · [Verification](#4-verify-a-change)
 
-> **Local verification** · Run `bash scripts/verify.sh`, `bash scripts/test-manifests.sh` and `bash scripts/test-recovery.sh`.
+> **Local verification** · Run `bash scripts/test.sh` for routing. For prompts, run `bash scripts/verify.sh`, `bash scripts/test-manifests.sh` and `bash scripts/test-recovery.sh`.
 >
 > GitHub Actions is paused. Record the revision, commands and results in your review.
 > Keep Actions disabled until the owner explicitly resumes it.
@@ -42,7 +43,7 @@ flowchart TD
 
 The caller selects public topics and supplies evidence. It also validates the model output.
 The library contains no source corpus or conversation history.
-The [input and output guide](evaluations/ask-gee.md) covers 13 focused topics in the public v2 set,
+The [input and output guide](evaluations/ask-gee.md) covers 13 focused topics in the v2 set,
 the form rule and compatibility tests. The [website snapshot](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/architecture/sources-and-search.md#1-know-what-each-count-measures)
 contains 83 guided goals. These counts describe different collections. On the website, Nova 2 Lite
 drafts through Amazon Bedrock and Oracle asks the same model to check the draft against its sources.
@@ -140,7 +141,12 @@ its access, treat it as test data. Never submit credentials, patient records or 
 
 ## 4. Verify a change
 
-Run these commands from the repository root with Bash, jq 1.6 or later and either `sha256sum` or `shasum`.
+For a topic or follow-up change, run `bash scripts/test.sh` with Node.js 24. The [routing guide](ROUTING.md)
+explains the 18 tests and the browser contract. When the module changes, review its SHA-256 digest and pin
+the tested commit in the [frontend lock](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication/blob/main/modules.lock).
+Then run the [source finder integration checks](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/tree/main/modules) with the same revision.
+
+For a prompt change, run these commands from the repository root with Bash, jq 1.6 or later and either `sha256sum` or `shasum`.
 They work offline without credentials. The first prints the exact instruction for a single source.
 The second checks the catalogue and all 11 rendered instructions against the migration baseline.
 

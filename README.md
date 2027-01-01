@@ -2,12 +2,14 @@
 
 [ProjectGee.com](https://projectgee.com/) · [How Gee works](https://projectgee.com/rights/how-it-works) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#readme) · [Bedrock and the Fact Checker](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/README.md#amazon-bedrock-and-fact-checker)
 
-This **private** repository owns the browser’s [Routing Logic](ROUTING.md) and the paired instructions
-that draft and check Ask Gee replies. The browser chooses a topic locally. It loads only the reviewed
-[routing module](src/routing.mjs). Model instructions and engineering prompts stay out of the browser build.
+**Private repository** · [Browser routing](ROUTING.md) · [Prompt catalogue](#1-ask-gee)
+
+The source finder imports only [routing.mjs](src/routing.mjs) from this repository. It chooses a topic
+in the browser. The Java DEV agent separately pins the instructions that draft and check Ask Gee replies.
+Model instructions and engineering prompts stay out of the browser build.
 A change here takes effect when a consumer updates its pinned revision and releases it.
 
-[Routing Logic](ROUTING.md) · [Ask Gee](#1-ask-gee) · [Development examples](#2-development-examples) ·
+[Development examples](#2-development-examples) ·
 [Engineering prompts](#3-engineering-prompts) · [Verification](#4-verify-a-change)
 
 > **Local verification** · Run `bash scripts/test.sh` for routing. For prompts, run `bash scripts/verify.sh`, `bash scripts/test-manifests.sh` and `bash scripts/test-recovery.sh`.

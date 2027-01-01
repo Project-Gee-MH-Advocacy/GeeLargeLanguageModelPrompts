@@ -1,6 +1,6 @@
 # Project Gee independent package review
 
-Version 1.0.0 · Read only · Use a fresh review context where possible.
+Version 1.0.1 · Read only · Use a fresh review context where possible.
 
 Review the supplied change as the engineer responsible for protecting its users and maintaining it six months from now.
 Independently verify the implementation and documentation against the work order. An author's summary is a claim to check.
@@ -16,7 +16,7 @@ If a revision is missing, say which comparison is impossible and continue the ch
 
 Check the agreed stack for new work. Prefer native browser APIs and require evidence for new runtime libraries.
 Use Java for the backend, TypeScript for AWS CDK and Bash for scripts. No Python. Check that public changes
-exclude private service code and that documentation uses **Routing Logic**.
+exclude private service code and that documentation uses **Topics**.
 
 1. Trace a user action through the real entry point, state transition and external effects. Identify the invariant
    most likely to fail. Construct the smallest counterexample and predict what the user would see.

@@ -15,7 +15,7 @@ For example, intent 7 with the fictional topic `a library map` produces
 “Explain it in very simple words.” This example illustrates formatting only.
 
 The caller supplies approved topics and evidence. Keep raw user text, transcripts and unreviewed links
-out of these fields. Routing Logic and source retrieval stay with their respective packages.
+out of these fields. Topics and source retrieval stay with their respective packages.
 
 ## 2. Pair the answer and checker
 

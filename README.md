@@ -80,8 +80,8 @@ They never run as part of an Ask Gee request.
 
 | Prompt                                          | Version | Use when you need…                                       | Default output          |
 | ----------------------------------------------- | ------- | -------------------------------------------------------- | ----------------------- |
-| [Package engineer](prompts/package-engineer.md) | 1.0.0   | A detailed README, design proposal or scoped code change | Draft and check results |
-| [Package reviewer](prompts/package-reviewer.md) | 1.0.0   | An independent check of a candidate against requirements | Findings and open risks |
+| [Package engineer](prompts/package-engineer.md) | 1.0.1   | A detailed README, design proposal or scoped code change | Draft and check results |
+| [Package reviewer](prompts/package-reviewer.md) | 1.0.1   | An independent check of a candidate against requirements | Findings and open risks |
 
 For an existing package, pair the engineer prompt with the [frontend search work order](work-orders/frontend-source-search.md).
 
